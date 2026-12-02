@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sudoku online gratis: fácil, medio, difícil y experto | Partidita</title>
+<meta name="description" content="Juega al sudoku online gratis con cuatro niveles de dificultad, notas a lápiz, pistas y guardado automático. Cada tablero es nuevo y tiene una única solución.">
+<link rel="canonical" href="https://samumoreno.github.io/partidita/sudoku.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Partidita">
+<meta property="og:title" content="Sudoku online gratis: fácil, medio, difícil y experto | Partidita">
+<meta property="og:description" content="Juega al sudoku online gratis con cuatro niveles de dificultad, notas a lápiz, pistas y guardado automático. Cada tablero es nuevo y tiene una única solución.">
+<meta property="og:url" content="https://samumoreno.github.io/partidita/sudoku.html">
+<meta name="theme-color" content="#0a3833">
+
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/styles.css">
+<!-- GOOGLE ADSENSE: pega tu código en ADSENSE_SNIPPET dentro de build.py y vuelve a ejecutarlo -->
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="2" y="2" width="30" height="30" rx="9" fill="#f7b733"/><rect x="2" y="2" width="30" height="30" rx="9" fill="none" stroke="#3a2a00" stroke-opacity=".25" stroke-width="2"/><circle cx="11" cy="11" r="2.8" fill="#3a2a00"/><circle cx="23" cy="23" r="2.8" fill="#3a2a00"/><circle cx="17" cy="17" r="2.8" fill="#f25c3b"/><circle cx="23" cy="11" r="2.8" fill="#3a2a00"/><circle cx="11" cy="23" r="2.8" fill="#3a2a00"/></svg>Partidita</a>
+    <nav class="nav" aria-label="Juegos"><a href="sudoku.html" aria-current="page"><span class="dot" style="background:#f7b733"></span>Sudoku</a><a href="2048.html"><span class="dot" style="background:#f25c3b"></span>2048</a><a href="buscaminas.html"><span class="dot" style="background:#5fbfa6"></span>Buscaminas</a><a href="sopa-de-letras.html"><span class="dot" style="background:#7fb2ff"></span>Sopa de letras</a></nav>
+  </div>
+</header>
+<main id="contenido">
+<section class="felt play">
+  <div class="wrap">
+    <div class="play-head">
+      <div><div class="crumbs"><a href="index.html">Juegos</a> / Sudoku</div><h1>Sudoku</h1></div>
+    </div>
+    <div class="stage">
+  <div class="sudoku-col">
+    <div class="sudoku" id="sudoku" role="grid" aria-label="Tablero de sudoku"></div>
+    <div class="pad" id="pad" aria-label="Números"></div>
+  </div>
+  <aside class="panel" aria-label="Controles">
+    <h2>Dificultad</h2>
+    <div class="seg" id="diff" role="group" aria-label="Dificultad">
+      <button type="button" data-v="facil" aria-pressed="true">Fácil</button><button type="button" data-v="medio" aria-pressed="false">Medio</button><button type="button" data-v="dificil" aria-pressed="false">Difícil</button><button type="button" data-v="experto" aria-pressed="false">Experto</button>
+    </div>
+    <div class="chips"><div class="chip"><small>Tiempo</small><b id="t">00:00</b></div><div class="chip"><small>Errores</small><b id="err">0</b></div></div>
+    <div class="tools"><button type="button" class="tool-btn" id="undo-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 010 11H11"/></svg>Deshacer</button><button type="button" class="tool-btn" id="erase-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20H9L4 15a2 2 0 010-2.8l8.2-8.2a2 2 0 012.8 0l5 5a2 2 0 010 2.8L13 19"/><path d="M8.5 10.5l6 6"/></svg>Borrar</button><button type="button" class="tool-btn" id="notes-btn" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.5 3.5a2.1 2.1 0 013 3L8 18l-4 1 1-4z"/></svg>Notas</button><button type="button" class="tool-btn" id="hint-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0012 3z"/></svg>Pista</button><button type="button" class="tool-btn" id="new-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 10-2.3 5.7"/><path d="M20 4v7h-7"/></svg>Nuevo</button></div>
+    <p class="kbd">Teclado: <kbd>1</kbd>–<kbd>9</kbd> escribir, <kbd>N</kbd> notas, flechas para moverte, <kbd>Ctrl</kbd>+<kbd>Z</kbd> deshacer.</p>
+    <p class="kbd">Tu partida se guarda sola en este navegador.</p>
+  </aside>
+</div>
+  </div>
+</section>
+<div class="wrap article">
+  <article class="prose">
+<h2>Cómo se juega al sudoku</h2>
+<p>El tablero tiene 81 casillas repartidas en 9 filas, 9 columnas y 9 cajas de 3 × 3. El objetivo es rellenarlo con números del 1 al 9 de forma que <b>ningún número se repita en la misma fila, columna o caja</b>. Algunos números vienen puestos desde el principio y no se pueden cambiar.</p>
+<p>Toca una casilla vacía y elige un número en el teclado de debajo del tablero. Si el número no encaja con la solución, se marca en rojo y suma un error. Los números pequeños de cada tecla te dicen cuántos quedan por colocar.</p>
+<h2>Los controles</h2>
+<ul>
+<li><b>Notas</b>: activa el lápiz para apuntar candidatos en una casilla sin comprometerte. Al colocar un número correcto, desaparece de las notas de su fila, columna y caja.</li>
+<li><b>Deshacer</b>: vuelve atrás paso a paso, también con <kbd>Ctrl</kbd> + <kbd>Z</kbd>.</li>
+<li><b>Pista</b>: rellena la casilla seleccionada, o una al azar si no has elegido ninguna.</li>
+<li><b>Resaltado</b>: al elegir una casilla se iluminan su fila, su columna, su caja y todos los números iguales, para ver de un vistazo dónde puede ir cada uno.</li>
+</ul>
+<h2>Estrategias para resolverlo más rápido</h2>
+<ol>
+<li><b>Busca los «solitarios»</b>: casillas donde, mirando su fila, columna y caja, solo cabe un número.</li>
+<li><b>Barre por números</b>: elige un número, por ejemplo el 5, y mira en qué caja aún falta. A menudo solo queda una casilla posible.</li>
+<li><b>Usa las notas en los niveles altos</b>: en difícil y experto casi siempre hace falta apuntar candidatos.</li>
+<li><b>Parejas desnudas</b>: si dos casillas de una misma fila solo admiten los mismos dos números, esos números no pueden ir en ninguna otra casilla de esa fila.</li>
+</ol>
+<h2>Niveles de dificultad</h2>
+<table><thead><tr><th>Nivel</th><th>Números de inicio</th><th>Para quién</th></tr></thead><tbody>
+<tr><td>Fácil</td><td>40</td><td>Para aprender las reglas y jugar con calma.</td></tr>
+<tr><td>Medio</td><td>33</td><td>Para jugadores habituales.</td></tr>
+<tr><td>Difícil</td><td>28</td><td>Hacen falta notas y algo de paciencia.</td></tr>
+<tr><td>Experto</td><td>24-26</td><td>Pocas pistas y razonamientos largos.</td></tr>
+</tbody></table>
+<p>Todos los tableros se generan al momento y se comprueba que tengan <b>una única solución</b>, así que nunca tendrás que adivinar.</p>
+<h2>Un poco de historia</h2>
+<p>El sudoku moderno nació en Estados Unidos a finales de los años setenta con el nombre de «Number Place». La editorial japonesa Nikoli lo popularizó en los ochenta y le dio el nombre que conocemos. A mediados de los 2000 saltó a los periódicos de todo el mundo. Se ha demostrado que un sudoku necesita al menos 17 números de inicio para tener solución única.</p>
+<h2>Preguntas frecuentes</h2>
+<details><summary>¿Se guarda mi partida?</summary><p>Sí. Se guarda en tu navegador cada pocos segundos. Si cierras la pestaña y vuelves, la encontrarás donde la dejaste.</p></details>
+<details><summary>¿Hay que adivinar en algún momento?</summary><p>No. Cada sudoku tiene una sola solución y se puede resolver con lógica.</p></details>
+<details><summary>¿Cuenta el tiempo si cambio de pestaña?</summary><p>No. El cronómetro se pausa cuando la página no está a la vista.</p></details>
+</article>
+  <aside class="side" aria-label="Más juegos"><h2>Más juegos</h2><a href="2048.html"><div class="mini-art m-2048" aria-hidden="true"><span style="background:#f4eee4;color:#5c544b;box-shadow:0 -3px 0 rgba(0,0,0,.12) inset">2</span><span></span><span style="background:#f0e2c8;color:#5c544b;box-shadow:0 -3px 0 rgba(0,0,0,.12) inset">4</span><span style="background:#f4eee4;color:#5c544b;box-shadow:0 -3px 0 rgba(0,0,0,.12) inset">2</span><span></span><span style="background:#f6b26b;color:#fff;box-shadow:0 -3px 0 rgba(0,0,0,.12) inset">8</span><span style="background:#f39552;color:#fff;box-shadow:0 -3px 0 rgba(0,0,0,.12) inset">16</span><span style="background:#f0e2c8;color:#5c544b;box-shadow:0 -3px 0 rgba(0,0,0,.12) inset">4</span><span style="background:#f0e2c8;color:#5c544b;box-shadow:0 -3px 0 rgba(0,0,0,.12) inset">4</span><span style="background:#f2734a;color:#fff;box-shadow:0 -3px 0 rgba(0,0,0,.12) inset">32</span><span style="background:#5fbfa6;color:#fff;box-shadow:0 -3px 0 rgba(0,0,0,.12) inset">128</span><span style="background:#f6b26b;color:#fff;box-shadow:0 -3px 0 rgba(0,0,0,.12) inset">8</span><span style="background:#f4eee4;color:#5c544b;box-shadow:0 -3px 0 rgba(0,0,0,.12) inset">2</span><span style="background:#e5522f;color:#fff;box-shadow:0 -3px 0 rgba(0,0,0,.12) inset">64</span><span style="background:#26907b;color:#fff;box-shadow:0 -3px 0 rgba(0,0,0,.12) inset">512</span><span style="background:#0f4c45;color:#f7b733;font-size:clamp(8px,1.1vw,14px);box-shadow:0 -3px 0 rgba(0,0,0,.12) inset">2048</span></div>2048</a><a href="buscaminas.html"><div class="mini-art m-mines" aria-hidden="true"><span class="o"></span><span class="o"></span><span class="o"></span><span class="o"></span><span class="o" style="color:#2f6fdb">1</span><span><svg viewBox="0 0 24 24" width="70%"><path d="M7 3v18" stroke="#3b2f2a" stroke-width="2.4"/><path d="M8 4l11 4.5L8 13z" fill="#f25c3b"/></svg></span><span class="o" style="color:#2f6fdb">1</span><span class="o"></span><span class="o"></span><span class="o"></span><span class="o"></span><span class="o"></span><span class="o" style="color:#2f6fdb">1</span><span class="o" style="color:#2f6fdb">1</span><span class="o" style="color:#2f6fdb">1</span><span class="o"></span><span class="o" style="color:#2f6fdb">1</span><span class="o" style="color:#2f6fdb">1</span><span class="o"></span><span class="o"></span><span class="o"></span><span class="o"></span><span class="o"></span><span class="o"></span><span><svg viewBox="0 0 24 24" width="70%"><path d="M7 3v18" stroke="#3b2f2a" stroke-width="2.4"/><path d="M8 4l11 4.5L8 13z" fill="#f25c3b"/></svg></span><span class="o" style="color:#2f6fdb">1</span><span class="o"></span><span class="o"></span><span class="o" style="color:#2f6fdb">1</span><span class="o" style="color:#1f8a4c">2</span><span class="o" style="color:#1f8a4c">2</span><span></span><span class="o" style="color:#2f6fdb">1</span><span class="o" style="color:#2f6fdb">1</span><span class="o"></span><span class="o"></span><span class="o" style="color:#2f6fdb">1</span><span><svg viewBox="0 0 24 24" width="70%"><path d="M7 3v18" stroke="#3b2f2a" stroke-width="2.4"/><path d="M8 4l11 4.5L8 13z" fill="#f25c3b"/></svg></span><span><svg viewBox="0 0 24 24" width="70%"><path d="M7 3v18" stroke="#3b2f2a" stroke-width="2.4"/><path d="M8 4l11 4.5L8 13z" fill="#f25c3b"/></svg></span><span class="o" style="color:#2f6fdb">1</span><span class="o"></span><span class="o"></span><span class="o"></span><span class="o"></span><span class="o" style="color:#2f6fdb">1</span><span class="o" style="color:#1f8a4c">2</span><span class="o" style="color:#1f8a4c">2</span><span class="o" style="color:#2f6fdb">1</span><span class="o"></span><span class="o"></span><span class="o"></span><span class="o"></span><span></span><span></span><span></span><span></span><span class="o"></span><span class="o"></span><span class="o"></span><span></span><span></span><span></span><span></span><span></span></div>Buscaminas</a><a href="sopa-de-letras.html"><div class="mini-art m-words" aria-hidden="true"><i style="left:3%;top:13.5%;width:56%;height:10%;background:#f25c3b"></i><i style="left:3%;top:26%;width:69%;height:10%;background:#3fa58f"></i><i style="left:39%;top:63.5%;width:56%;height:10%;background:#f7b733"></i><span>G</span><span>A</span><span>T</span><span>O</span><span>X</span><span>P</span><span>R</span><span>E</span><span>L</span><span>E</span><span>O</span><span>N</span><span>A</span><span>M</span><span>S</span><span>U</span><span>T</span><span>I</span><span>G</span><span>R</span><span>E</span><span>R</span><span>B</span><span>A</span><span>L</span><span>L</span><span>E</span><span>N</span><span>A</span><span>O</span><span>L</span><span>C</span><span>P</span><span>E</span><span>Z</span><span>T</span><span>R</span><span>F</span><span>O</span><span>C</span><span>A</span><span>J</span><span>P</span><span>A</span><span>N</span><span>D</span><span>A</span><span>E</span><span>M</span><span>U</span><span>R</span><span>Z</span><span>O</span><span>R</span><span>R</span><span>O</span><span>Q</span><span>I</span><span>A</span><span>B</span><span>E</span><span>J</span><span>A</span><span>L</span></div>Sopa de letras</a></aside>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <a class="brand" href="index.html"><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="2" y="2" width="30" height="30" rx="9" fill="#f7b733"/><rect x="2" y="2" width="30" height="30" rx="9" fill="none" stroke="#3a2a00" stroke-opacity=".25" stroke-width="2"/><circle cx="11" cy="11" r="2.8" fill="#3a2a00"/><circle cx="23" cy="23" r="2.8" fill="#3a2a00"/><circle cx="17" cy="17" r="2.8" fill="#f25c3b"/><circle cx="23" cy="11" r="2.8" fill="#3a2a00"/><circle cx="11" cy="23" r="2.8" fill="#3a2a00"/></svg>Partidita</a>
+      <p>Juegos clásicos gratis para jugar en el navegador, en el móvil o en el ordenador. Sin descargas y sin registro.</p>
+      <p>© <span data-year>2026</span> Partidita</p>
+    </div>
+    <div><h2>Juegos</h2><ul><li><a href="sudoku.html">Sudoku</a></li><li><a href="2048.html">2048</a></li><li><a href="buscaminas.html">Buscaminas</a></li><li><a href="sopa-de-letras.html">Sopa de letras</a></li></ul></div>
+    <div><h2>Información</h2><ul>
+      <li><a href="sobre-nosotros.html">Sobre Partidita</a></li>
+      <li><a href="contacto.html">Contacto</a></li>
+      <li><a href="aviso-legal.html">Aviso legal</a></li>
+      <li><a href="privacidad.html">Política de privacidad</a></li>
+      <li><a href="cookies.html">Política de cookies</a></li>
+    </ul></div>
+  </div>
+</footer>
+<script src="assets/common.js" defer></script><script src="assets/sudoku.js" defer></script>
+</body>
+</html>

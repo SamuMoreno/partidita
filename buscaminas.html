@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buscaminas online gratis: el clásico de Windows | Partidita</title>
+<meta name="description" content="Juega al buscaminas online gratis con los tres niveles clásicos. Primer clic seguro, banderas con pulsación larga en el móvil y récords por nivel.">
+<link rel="canonical" href="https://samumoreno.github.io/partidita/buscaminas.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Partidita">
+<meta property="og:title" content="Buscaminas online gratis: el clásico de Windows | Partidita">
+<meta property="og:description" content="Juega al buscaminas online gratis con los tres niveles clásicos. Primer clic seguro, banderas con pulsación larga en el móvil y récords por nivel.">
+<meta property="og:url" content="https://samumoreno.github.io/partidita/buscaminas.html">
+<meta name="theme-color" content="#0a3833">
+
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/styles.css">
+<!-- GOOGLE ADSENSE: pega tu código en ADSENSE_SNIPPET dentro de build.py y vuelve a ejecutarlo -->
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="2" y="2" width="30" height="30" rx="9" fill="#f7b733"/><rect x="2" y="2" width="30" height="30" rx="9" fill="none" stroke="#3a2a00" stroke-opacity=".25" stroke-width="2"/><circle cx="11" cy="11" r="2.8" fill="#3a2a00"/><circle cx="23" cy="23" r="2.8" fill="#3a2a00"/><circle cx="17" cy="17" r="2.8" fill="#f25c3b"/><circle cx="23" cy="11" r="2.8" fill="#3a2a00"/><circle cx="11" cy="23" r="2.8" fill="#3a2a00"/></svg>Partidita</a>
+    <nav class="nav" aria-label="Juegos"><a href="sudoku.html"><span class="dot" style="background:#f7b733"></span>Sudoku</a><a href="2048.html"><span class="dot" style="background:#f25c3b"></span>2048</a><a href="buscaminas.html" aria-current="page"><span class="dot" style="background:#5fbfa6"></span>Buscaminas</a><a href="sopa-de-letras.html"><span class="dot" style="background:#7fb2ff"></span>Sopa de letras</a></nav>
+  </div>
+</header>
+<main id="contenido">
+<section class="felt play">
+  <div class="wrap">
+    <div class="play-head">
+      <div><div class="crumbs"><a href="index.html">Juegos</a> / Buscaminas</div><h1>Buscaminas</h1></div>
+    </div>
+    <div class="stage">
+  <div class="board-wrap">
+    <div class="ms-bar">
+      <div class="lcd"><small>Minas</small><span id="mines-left">010</span></div>
+      <button type="button" class="face-btn" id="face" aria-label="Nueva partida"></button>
+      <div class="lcd"><small>Tiempo</small><span id="t">000</span></div>
+    </div>
+    <div class="ms-scroll"><div class="ms" id="ms" role="grid" aria-label="Campo de minas"></div></div>
+  </div>
+  <aside class="panel" aria-label="Controles">
+    <h2>Dificultad</h2>
+    <div class="seg" id="diff" role="group" aria-label="Dificultad">
+      <button type="button" data-v="principiante" aria-pressed="true">Principiante</button><button type="button" data-v="intermedio" aria-pressed="false">Intermedio</button><button type="button" data-v="experto" aria-pressed="false">Experto</button>
+    </div>
+    <div class="tools"><button type="button" class="tool-btn" id="flag-btn" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21V4"/><path d="M6 4h11l-2.5 4L17 12H6"/></svg>Modo bandera</button><button type="button" class="tool-btn" id="new-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 10-2.3 5.7"/><path d="M20 4v7h-7"/></svg>Nueva</button></div>
+    <p class="kbd">Ratón: clic para descubrir, clic derecho para poner bandera. Móvil: toca para descubrir y mantén pulsado para poner bandera.</p>
+    <p class="kbd">Toca un número con todas sus banderas puestas para abrir sus vecinas de golpe.</p>
+  </aside>
+</div>
+  </div>
+</section>
+<div class="wrap article">
+  <article class="prose">
+<h2>Cómo se juega al buscaminas</h2>
+<p>Bajo las casillas hay minas escondidas. Tu objetivo es <b>descubrir todas las casillas que no tienen mina</b>. Cada casilla que abres muestra un número: cuántas minas hay en las 8 casillas que la rodean. Si no muestra número, no hay ninguna y se abren solas las de alrededor.</p>
+<p>Cuando sepas que una casilla esconde una mina, márcala con una bandera. Si descubres una mina, pierdes la partida.</p>
+<h2>Controles</h2>
+<ul>
+<li><b>Clic</b> o <b>toque</b>: descubre una casilla. El primer clic nunca es una mina.</li>
+<li><b>Clic derecho</b> o <b>mantener pulsado</b>: pone o quita una bandera. En el móvil también puedes activar el <b>modo bandera</b>.</li>
+<li><b>Clic sobre un número</b> que ya tiene todas sus banderas: abre de golpe las casillas vecinas que quedan. Es la jugada más rápida de los expertos.</li>
+<li><b>La cara</b> empieza una partida nueva.</li>
+</ul>
+<h2>Patrones que debes conocer</h2>
+<ol>
+<li><b>El 1 en una esquina</b>: si un 1 solo toca una casilla sin abrir, ahí hay una mina.</li>
+<li><b>El patrón 1-2-1</b>: en una pared, un 1-2-1 indica que las minas están frente a los dos 1, y la casilla frente al 2 es segura.</li>
+<li><b>El patrón 1-2-2-1</b>: las minas están frente a los dos 2.</li>
+<li><b>Resta</b>: si un 2 ya tiene una bandera, se comporta como un 1 con las casillas que le quedan.</li>
+</ol>
+<p>Cuando no haya ninguna jugada segura, elige la casilla con menos probabilidad de tener mina, normalmente lejos de los números altos.</p>
+<h2>Niveles</h2>
+<table><thead><tr><th>Nivel</th><th>Tablero</th><th>Minas</th></tr></thead><tbody>
+<tr><td>Principiante</td><td>9 × 9</td><td>10</td></tr>
+<tr><td>Intermedio</td><td>16 × 16</td><td>40</td></tr>
+<tr><td>Experto</td><td>16 × 30</td><td>99</td></tr>
+</tbody></table>
+<p>Son las mismas medidas que el buscaminas que venía con Windows, que hizo famoso el juego en los años noventa.</p>
+<h2>Preguntas frecuentes</h2>
+<details><summary>¿El primer clic puede ser una mina?</summary><p>No. Las minas se colocan después de tu primer clic, y nunca en esa casilla ni en las que la rodean, para que empieces siempre con un hueco abierto.</p></details>
+<details><summary>¿Cómo juego al nivel experto en el móvil?</summary><p>El tablero es más ancho que la pantalla: desplázalo de lado con el dedo. Te será más cómodo con el móvil en horizontal.</p></details>
+</article>
+  <aside class="side" aria-label="Más juegos"><h2>Más juegos</h2><a href="sudoku.html"><div class="mini-art m-sudoku" aria-hidden="true"><span class="">5</span><span class="">3</span><span class=""></span><span class=""></span><span class="h">7</span><span class=""></span><span class=""></span><span class=""></span><span class="u">2</span><span class="">6</span><span class=""></span><span class=""></span><span class="">1</span><span class="h">9</span><span class="">5</span><span class=""></span><span class="u">4</span><span class=""></span><span class=""></span><span class="">9</span><span class="">8</span><span class=""></span><span class="h"></span><span class=""></span><span class="u">5</span><span class="">6</span><span class=""></span><span class="">8</span><span class="u">5</span><span class=""></span><span class=""></span><span class="h">6</span><span class="u">1</span><span class=""></span><span class=""></span><span class="">3</span><span class="h">4</span><span class="h"></span><span class="h"></span><span class="h">8</span><span class="u h">5</span><span class="h">3</span><span class="h"></span><span class="h"></span><span class="h">1</span><span class="">7</span><span class=""></span><span class=""></span><span class="u">9</span><span class="h">2</span><span class=""></span><span class=""></span><span class="u">5</span><span class="">6</span><span class=""></span><span class="">6</span><span class="u">1</span><span class=""></span><span class="h"></span><span class=""></span><span class="">2</span><span class="">8</span><span class=""></span><span class=""></span><span class="u">8</span><span class=""></span><span class="">4</span><span class="h">1</span><span class="">9</span><span class=""></span><span class=""></span><span class="">5</span><span class="u">3</span><span class=""></span><span class=""></span><span class=""></span><span class="h">8</span><span class=""></span><span class=""></span><span class="">7</span><span class="">9</span></div>Sudoku</a><a href="2048.html"><div class="mini-art m-2048" aria-hidden="true"><span style="background:#f4eee4;color:#5c544b;box-shadow:0 -3px 0 rgba(0,0,0,.12) inset">2</span><span></span><span style="background:#f0e2c8;color:#5c544b;box-shadow:0 -3px 0 rgba(0,0,0,.12) inset">4</span><span style="background:#f4eee4;color:#5c544b;box-shadow:0 -3px 0 rgba(0,0,0,.12) inset">2</span><span></span><span style="background:#f6b26b;color:#fff;box-shadow:0 -3px 0 rgba(0,0,0,.12) inset">8</span><span style="background:#f39552;color:#fff;box-shadow:0 -3px 0 rgba(0,0,0,.12) inset">16</span><span style="background:#f0e2c8;color:#5c544b;box-shadow:0 -3px 0 rgba(0,0,0,.12) inset">4</span><span style="background:#f0e2c8;color:#5c544b;box-shadow:0 -3px 0 rgba(0,0,0,.12) inset">4</span><span style="background:#f2734a;color:#fff;box-shadow:0 -3px 0 rgba(0,0,0,.12) inset">32</span><span style="background:#5fbfa6;color:#fff;box-shadow:0 -3px 0 rgba(0,0,0,.12) inset">128</span><span style="background:#f6b26b;color:#fff;box-shadow:0 -3px 0 rgba(0,0,0,.12) inset">8</span><span style="background:#f4eee4;color:#5c544b;box-shadow:0 -3px 0 rgba(0,0,0,.12) inset">2</span><span style="background:#e5522f;color:#fff;box-shadow:0 -3px 0 rgba(0,0,0,.12) inset">64</span><span style="background:#26907b;color:#fff;box-shadow:0 -3px 0 rgba(0,0,0,.12) inset">512</span><span style="background:#0f4c45;color:#f7b733;font-size:clamp(8px,1.1vw,14px);box-shadow:0 -3px 0 rgba(0,0,0,.12) inset">2048</span></div>2048</a><a href="sopa-de-letras.html"><div class="mini-art m-words" aria-hidden="true"><i style="left:3%;top:13.5%;width:56%;height:10%;background:#f25c3b"></i><i style="left:3%;top:26%;width:69%;height:10%;background:#3fa58f"></i><i style="left:39%;top:63.5%;width:56%;height:10%;background:#f7b733"></i><span>G</span><span>A</span><span>T</span><span>O</span><span>X</span><span>P</span><span>R</span><span>E</span><span>L</span><span>E</span><span>O</span><span>N</span><span>A</span><span>M</span><span>S</span><span>U</span><span>T</span><span>I</span><span>G</span><span>R</span><span>E</span><span>R</span><span>B</span><span>A</span><span>L</span><span>L</span><span>E</span><span>N</span><span>A</span><span>O</span><span>L</span><span>C</span><span>P</span><span>E</span><span>Z</span><span>T</span><span>R</span><span>F</span><span>O</span><span>C</span><span>A</span><span>J</span><span>P</span><span>A</span><span>N</span><span>D</span><span>A</span><span>E</span><span>M</span><span>U</span><span>R</span><span>Z</span><span>O</span><span>R</span><span>R</span><span>O</span><span>Q</span><span>I</span><span>A</span><span>B</span><span>E</span><span>J</span><span>A</span><span>L</span></div>Sopa de letras</a></aside>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <a class="brand" href="index.html"><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="2" y="2" width="30" height="30" rx="9" fill="#f7b733"/><rect x="2" y="2" width="30" height="30" rx="9" fill="none" stroke="#3a2a00" stroke-opacity=".25" stroke-width="2"/><circle cx="11" cy="11" r="2.8" fill="#3a2a00"/><circle cx="23" cy="23" r="2.8" fill="#3a2a00"/><circle cx="17" cy="17" r="2.8" fill="#f25c3b"/><circle cx="23" cy="11" r="2.8" fill="#3a2a00"/><circle cx="11" cy="23" r="2.8" fill="#3a2a00"/></svg>Partidita</a>
+      <p>Juegos clásicos gratis para jugar en el navegador, en el móvil o en el ordenador. Sin descargas y sin registro.</p>
+      <p>© <span data-year>2026</span> Partidita</p>
+    </div>
+    <div><h2>Juegos</h2><ul><li><a href="sudoku.html">Sudoku</a></li><li><a href="2048.html">2048</a></li><li><a href="buscaminas.html">Buscaminas</a></li><li><a href="sopa-de-letras.html">Sopa de letras</a></li></ul></div>
+    <div><h2>Información</h2><ul>
+      <li><a href="sobre-nosotros.html">Sobre Partidita</a></li>
+      <li><a href="contacto.html">Contacto</a></li>
+      <li><a href="aviso-legal.html">Aviso legal</a></li>
+      <li><a href="privacidad.html">Política de privacidad</a></li>
+      <li><a href="cookies.html">Política de cookies</a></li>
+    </ul></div>
+  </div>
+</footer>
+<script src="assets/common.js" defer></script><script src="assets/buscaminas.js" defer></script>
+</body>
+</html>
